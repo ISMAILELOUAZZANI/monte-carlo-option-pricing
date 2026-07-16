@@ -2,7 +2,7 @@
 
 # Monte Carlo Option Pricing Simulator
 
-**Simulating 100,000+ stock price paths to price European & exotic options — validated against Black-Scholes.**
+**Simulating 100,000+ stock price paths to price European & exotic options  validated against Black-Scholes.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-vectorized-013243?logo=numpy&logoColor=white)](https://numpy.org/)
@@ -17,12 +17,12 @@
 
 ## Highlights
 
-- **Vectorized GBM engine** — 100,000 paths × 252 daily steps simulated in ~7 s with pure NumPy (exact log-Euler scheme, no discretization bias).
-- **Validated pricing** — Monte Carlo estimates match the Black-Scholes closed form within the 95% confidence interval (15 automated tests, run in CI).
-- **Variance reduction** — antithetic variates and a control variate (discounted terminal price) cut estimator variance by up to **~5×** at equal budget.
-- **Exotic options** — path-dependent Asian and up-and-out barrier calls, where no closed form exists and Monte Carlo is the tool of choice.
-- **Greeks** — Δ, Γ, vega via central finite differences with common random numbers, matching analytic values to 3 decimals.
-- **Interactive demo** — a Streamlit app to explore parameters live.
+- **Vectorized GBM engine**  100,000 paths × 252 daily steps simulated in ~7 s with pure NumPy (exact log-Euler scheme, no discretization bias).
+- **Validated pricing**  Monte Carlo estimates match the Black-Scholes closed form within the 95% confidence interval (15 automated tests, run in CI).
+- **Variance reduction**  antithetic variates and a control variate (discounted terminal price) cut estimator variance by up to **~5×** at equal budget.
+- **Exotic options**  path-dependent Asian and up-and-out barrier calls, where no closed form exists and Monte Carlo is the tool of choice.
+- **Greeks**  Δ, Γ, vega via central finite differences with common random numbers, matching analytic values to 3 decimals.
+- **Interactive demo**  a Streamlit app to explore parameters live.
 
 ## Methodology
 
@@ -38,7 +38,7 @@ The option price is the discounted expected payoff, estimated over $N$ simulated
 
 $$\hat V_N = e^{-rT}\,\frac{1}{N}\sum_{i=1}^{N} \text{payoff}\big(S^{(i)}\big),\qquad \text{SE} = \frac{s_N}{\sqrt{N}}$$
 
-The estimator converges at rate $\mathcal{O}(1/\sqrt{N})$ — halving the error costs 4× more paths, which is exactly why variance-reduction techniques matter.
+The estimator converges at rate $\mathcal{O}(1/\sqrt{N})$  halving the error costs 4× more paths, which is exactly why variance-reduction techniques matter.
 
 ## Results
 
@@ -74,7 +74,7 @@ Put-call parity residual on common paths: `+0.038` (within Monte Carlo noise).
 
 <div align="center"><img src="results/barrier_paths.png" alt="Barrier option: knocked-out vs surviving paths" width="720"/></div>
 
-### Greeks — finite differences + common random numbers
+### Greeks  finite differences + common random numbers
 
 | Greek | Monte Carlo | Black-Scholes |
 |---|---|---|
@@ -114,7 +114,7 @@ monte-carlo-option-pricing/
 │   ├── greeks.py          # Finite-difference Greeks with common random numbers
 │   └── plots.py           # Publication-quality figures
 ├── tests/                 # 15 pytest tests (pricing accuracy, parity, variance reduction)
-├── run_simulation.py      # CLI entry point — full report
+├── run_simulation.py      # CLI entry point  full report
 ├── app.py                 # Streamlit interactive demo
 └── .github/workflows/ci.yml
 ```
